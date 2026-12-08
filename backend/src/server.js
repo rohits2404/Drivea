@@ -3,6 +3,10 @@ import "dotenv/config";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
+import { initDB } from "./config/db.js";
+
+import authRouter from "./routes/authRoutes.js";
+
 const app = express();
 
 const allowedOrigins = process.env.ORIGINS.split(",");
@@ -13,6 +17,8 @@ app.use(express.json({ limit: "100mb" }));
 
 app.get("/", (_req, res) => res.send("Server Is Running"));
 
+app.use("/api/auth", authRouter);
+
 app.use((err, _req, res, _next) => {
     res.status(err.status || 500).json({
         error: err.message || "Something Went Wrong!",
@@ -21,6 +27,8 @@ app.use((err, _req, res, _next) => {
 
 const port = process.env.PORT || 3000;
 
-app.listen(port, () => {
-    console.log(`Server Running At http://localhost:${port}`);
+initDB().then(() => {
+    app.listen(port, () => {
+        console.log(`Server Running At http://localhost:${port}`);
+    });
 });
