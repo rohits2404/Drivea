@@ -1,12 +1,13 @@
 import React from "react";
 import { Toaster } from "react-hot-toast";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import Login from "./pages/Login";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import DashboardLayout from "./components/layout/DashboardLayout";
 import Drive from "./pages/Drive";
 import SharedFile from "./pages/SharedFile";
 import SharedWithMe from "./pages/SharedWithMe";
+import Trash from "./pages/Trash";
 
 const App = () => {
     return (
@@ -22,8 +23,11 @@ const App = () => {
                         <Route path="/" element={<Drive />} />
                         <Route path="/drive/:folderId" element={<Drive />} />
                         <Route path="/shared" element={<SharedFile />} />
+                        <Route path="/trash" element={<Trash />} />
                     </Route>
                 </Route>
+
+                <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
         </>
     );

@@ -9,6 +9,7 @@ import authRouter from "./routes/authRoutes.js";
 import folderRouter from "./routes/folderRoutes.js";
 import fileRouter from "./routes/fileRoutes.js";
 import shareRouter from "./routes/shareRoutes.js";
+import trashRouter from "./routes/trashRoutes.js";
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/folders", folderRouter);
 app.use("/api/files", fileRouter);
 app.use("/api/shares", shareRouter);
+app.use("/api/trash", trashRouter);
 
 app.use((err, _req, res, _next) => {
     res.status(err.status || 500).json({
