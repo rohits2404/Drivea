@@ -17,6 +17,7 @@ const App = () => {
                 <Route element={<ProtectedRoute />}>
                     <Route element={<DashboardLayout />}>
                         <Route path="/" element={<Drive />} />
+                        <Route path="/drive/:folderId" element={<Drive />} />
                     </Route>
                 </Route>
             </Routes>
